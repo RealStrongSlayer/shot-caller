@@ -151,8 +151,7 @@ h2.watchhead svg{width:30px;height:30px;flex:none}
 .eventbar input{width:26px;height:26px;accent-color:var(--brass);flex:none}
 body.event .eventbar{border-color:var(--brass);background:#2a2412}
 body.event .eventbar small{color:var(--brass)}
-body.event #game,body.event #tabGame,body.event #addRow button[data-p],body.event .tofield{display:none!important}
-body.event .tabs{grid-template-columns:1fr}
+body.event #addRow button[data-p],body.event .tofield{display:none!important}
 
 /* the play mat: every card on a field as a little card you can tap */
 .mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px;padding:9px;border-radius:12px;background:color-mix(in srgb,var(--bg) 70%,#000);box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}
@@ -409,6 +408,55 @@ body.hasphoto{background:linear-gradient(165deg,color-mix(in srgb,var(--bg) 74%,
   #phaseName.bump{animation:bump .3s ease-out}
   @keyframes bump{from{transform:scale(1.25);color:var(--brass)}to{transform:none}}
 }
+
+/* life counter */
+.lifebox{display:flex;flex-direction:column;gap:10px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg2)}
+.lifehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lifehead h2{margin:0;font-family:var(--display);font-size:22px;letter-spacing:.02em;text-transform:none;color:var(--brass)}
+.lifestart{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;font-weight:700}
+.lifestart div{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.lifestart button{padding:6px 11px;border:0;background:var(--bg);font-weight:700;color:var(--muted)}
+.lifestart button.on{background:var(--ink);color:var(--bg)}
+.lifegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ltile{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:10px 8px;background:var(--bg);min-width:0}
+.ltile.turnnow{border-color:var(--brass)}
+.ltile.out{border-color:#e5484d}
+.ltile .lname{font-weight:700;color:var(--muted);font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ltile .lnum{border:0;background:none;color:var(--ink);font-family:var(--display);font-size:54px;line-height:1;padding:2px 6px;min-width:2ch}
+.ltile.out .lnum{color:#e5484d}
+.ltile .lbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%}
+.ltile .lbtns.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ltile .lbtns button{padding:10px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-weight:800;font-size:17px}
+.ltile .lbtns button.minus{color:#ff8a8f}
+.ltile .lbtns button.plus{color:#5fd39a}
+.lifebox .plain{align-self:flex-end}
+@media (max-width:360px){ .ltile .lnum{font-size:44px} }
+/* tournament tracker */
+.tourcard{display:flex;flex-direction:column;gap:10px;border:2px solid var(--brass);border-radius:14px;padding:14px;background:var(--bg2)}
+.tourname{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:17px;font-weight:700}
+.record{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.record div{display:flex;flex-direction:column;gap:2px;padding:8px 4px;border-radius:10px;background:var(--bg)}
+.record b{font-family:var(--display);font-size:40px;line-height:1.05}
+.record span{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.record .w b{color:#5fd39a}.record .l b{color:#ff8a8f}.record .d b{color:var(--brass)}
+.tourpts{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.roundform{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px}
+.roundform h3{margin:0;font-size:18px}
+.games{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:14px;font-weight:700}
+.games button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-weight:700}
+.games button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.resbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.resbtns button{padding:15px 6px;border-radius:12px;border:0;font-size:18px;font-weight:800;color:#10131a}
+.resbtns .rw{background:#5fd39a}.resbtns .rl{background:#ff8a8f}.resbtns .rd{background:var(--brass);color:var(--brass-ink)}
+.rounds{display:flex;flex-direction:column;gap:6px}
+.rrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg2)}
+.rrow .rn{font-weight:800;color:var(--muted);flex:none;font-size:14px}
+.rrow .ro{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.rrow .rr{flex:none;font-weight:800;padding:3px 10px;border-radius:999px;font-size:14px;color:#10131a}
+.rrow .rr.W{background:#5fd39a}.rrow .rr.L{background:#ff8a8f}.rrow .rr.D{background:var(--brass);color:var(--brass-ink)}
+.rrow .rx{flex:none;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;padding:2px 6px}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.event #game > :not(.lifebox){display:none!important}
 </style>
 </head>
 <body>
@@ -481,6 +529,7 @@ body.hasphoto{background:linear-gradient(165deg,color-mix(in srgb,var(--bg) 74%,
   <nav class="tabs" aria-label="Game tools">
     <button class="tab on" id="tabGame" type="button">Game</button>
     <button class="tab" id="tabDeck" type="button">My deck <span id="deckCount"></span></button>
+    <button class="tab" id="tabTour" type="button">Tournament</button>
   </nav>
 
   <section id="game" aria-label="Game">
@@ -488,6 +537,11 @@ body.hasphoto{background:linear-gradient(165deg,color-mix(in srgb,var(--bg) 74%,
     <div class="turn" id="turnBox">
       <div><div id="turnWho">Your turn</div><div id="phaseName">Untap</div></div>
       <button class="plain" id="switchTurn" type="button">Next player</button>
+    </div>
+    <div class="lifebox" id="lifebox">
+      <div class="lifehead"><h2>Life</h2><div class="lifestart"><span>Start at</span><div id="lifeStart"></div></div></div>
+      <div class="lifegrid" id="lifegrid"></div>
+      <button class="plain" id="lifeReset" type="button">Reset life</button>
     </div>
     <div class="phases" id="phases"></div>
     <button class="big" id="nextPhase" type="button">Next: Upkeep</button>
@@ -507,6 +561,22 @@ body.hasphoto{background:linear-gradient(165deg,color-mix(in srgb,var(--bg) 74%,
     <h2 style="margin-top:16px">Buy cards</h2>
     <div class="links" id="buyLinks"></div>
     <p class="quiet" id="buyNote"></p>
+  </section>
+
+  <section id="tour" aria-label="Tournament" hidden>
+    <div class="tourcard">
+      <input class="tourname" id="tourName" maxlength="40" autocomplete="off" placeholder="Event name, like Friday Night Draft" aria-label="Event name">
+      <div class="record"><div class="w"><b id="recW">0</b><span>Wins</span></div><div class="l"><b id="recL">0</b><span>Losses</span></div><div class="d"><b id="recD">0</b><span>Draws</span></div></div>
+      <div class="tourpts"><span id="tourPts">0 match points</span><button class="plain" id="tourSay" type="button">Read my record</button></div>
+    </div>
+    <div class="roundform">
+      <h3 id="roundTitle">Round 1</h3>
+      <input class="tourname" id="roundOpp" maxlength="30" autocomplete="off" placeholder="Opponent's name (optional)" aria-label="Opponent's name">
+      <div class="games" id="roundGames"></div>
+      <div class="resbtns"><button type="button" class="rw" data-r="W">Win</button><button type="button" class="rl" data-r="L">Loss</button><button type="button" class="rd" data-r="D">Draw</button></div>
+    </div>
+    <div class="rounds" id="rounds"></div>
+    <button class="plain" id="tourNew" type="button">Start a new event</button>
   </section>
 
   <section id="deck" aria-label="My deck" hidden>
@@ -610,7 +680,7 @@ body.hasphoto{background:linear-gradient(165deg,color-mix(in srgb,var(--bg) 74%,
 const API='https://api.scryfall.com';
 const $=id=>document.getElementById(id);
 const TCG=(()=>{ try{ return JSON.parse(localStorage.getItem('cc.tcg')||'"mtg"')==='op'?'op':'mtg'; }catch(e){ return 'mtg'; } })(), OPM=TCG==='op';      // which card game: Magic or One Piece
-const PERGAME=new Set(['deck','game','recent','phrases']), sk=k=>(OPM&&PERGAME.has(k)?'op.':'')+k;      // each game keeps its own deck, table, recent cards and phrases
+const PERGAME=new Set(['deck','game','recent','phrases','tour','lifeStart']), sk=k=>(OPM&&PERGAME.has(k)?'op.':'')+k;      // each game keeps its own deck, table, recent cards and phrases
 const store={ get(k,d){ try{ const v=localStorage.getItem('cc.'+sk(k)); return v===null?d:JSON.parse(v); }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem('cc.'+sk(k),JSON.stringify(v)); }catch(e){} } };
 const ckey=c=>c.id||c.name, clabel=c=>c.id?c.name+' ('+c.id+')':c.name;
 
@@ -1188,7 +1258,7 @@ const turnText=i=>i===0?'Your turn':poss(pname(i))+' turn';
 function drawAddRow(){ const row=$('addRow'); row.textContent='';
   game.players.forEach((pl,pi)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=pi===0?'+ My field':'+ '+pname(pi); b.dataset.p=pi; b.onclick=()=>{ if(current) addField(pi,current); }; row.append(b); });
   const d=document.createElement('button'); d.type='button'; d.id='toDeck'; d.textContent='+ My deck'; d.onclick=()=>{ if(current) toast(addDeck(current)?'Saved '+current.name+' to your deck.':current.name+' is already in your deck.'); }; row.append(d); }
-function drawGame(){ drawTop(); drawFields(); }
+function drawGame(){ drawTop(); drawFields(); drawLife(); }
 function drawTop(){
   const n=game.players.length, opp=game.turn!==0; $('turnBox').classList.toggle('opp',opp); $('turnWho').textContent=turnText(game.turn); $('phaseName').textContent=PH[game.phase];
   const pc=$('pcount'); pc.textContent=''; [2,3,4].forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.textContent=k; b.className=k===n?'on':''; b.setAttribute('aria-label',k+' players'); b.onclick=()=>setPlayers(k); pc.append(b); });
@@ -1223,7 +1293,7 @@ function setPlayers(n){ const cur=game.players.length; if(n===cur) return;
   if(n<cur){ const gone=game.players.slice(n), lost=gone.reduce((t,p)=>t+p.cards.length,0);
     if(lost&&!(setPlayers.sure===n&&Date.now()-setPlayers.at<5000)){ setPlayers.sure=n; setPlayers.at=Date.now(); toast('That removes '+gone.map(p=>p.name).join(' and ')+' with '+lost+' card'+(lost>1?'s':'')+'. Tap '+n+' again to confirm.',true); return; }
     setPlayers.sure=0; game.players=game.players.slice(0,n); if(game.turn>=n) game.turn=0; }
-  else for(let i=cur;i<n;i++) game.players.push({name:'Opponent '+i,cards:[]});
+  else for(let i=cur;i<n;i++) game.players.push({name:'Opponent '+i,cards:[],life:startLife()});
   if(game.players.length===2&&/^Opponent \d$/.test(game.players[1].name)) game.players[1].name='Opponent';
   if(game.players.length>2&&game.players[1].name==='Opponent') game.players[1].name='Opponent 1';
   saveGame(); drawGame(); }
@@ -1233,7 +1303,7 @@ function setPhase(i,turn,quietly){ game.phase=i; game.turn=turn; saveGame(); dra
   sayList([who+PHSAY[i]+'.'].concat(phaseItems(game).map(sayItem))); }
 $('nextPhase').onclick=()=>{ if(game.phase===PH.length-1) setPhase(0,(game.turn+1)%game.players.length); else setPhase(game.phase+1,game.turn); };
 $('switchTurn').onclick=()=>setPhase(0,(game.turn+1)%game.players.length);
-$('newGame').onclick=()=>{ const b=$('newGame'), idle='New game (clear every field)'; if(b.dataset.sure){ game.players.forEach(p=>{ p.cards=[]; }); game.turn=0; game.phase=0; saveGame(); drawGame(); stopSpeaking(); delete b.dataset.sure; b.textContent=idle; }
+$('newGame').onclick=()=>{ const b=$('newGame'), idle='New game (clear every field)'; if(b.dataset.sure){ game.players.forEach(p=>{ p.cards=[]; p.life=startLife(); }); game.turn=0; game.phase=0; saveGame(); drawGame(); stopSpeaking(); delete b.dataset.sure; b.textContent=idle; }
   else { b.dataset.sure='1'; b.textContent='Tap again to clear every field'; setTimeout(()=>{ delete b.dataset.sure; b.textContent=idle; },4000); } };
 function addField(pi,card){ if(!game.players[pi]) return; buzz(25); game.players[pi].cards.push({card:trim(card)}); saveGame(); drawGame(); toast('Added '+card.name+(pi===0?' to your field.':' to '+poss(pname(pi))+' field.')); }
 function addDeck(card){ if(deck.some(d=>ckey(d.card)===ckey(card))) return false; deck.push({card:trim(card)}); deck.sort((a,b)=>a.card.name.localeCompare(b.card.name)); store.set('deck',deck); drawDeck(); return true; }
@@ -1278,8 +1348,60 @@ function listenAdd(dest,btn,loop){
 $('deckSay').onclick=()=>listenAdd('deck',$('deckSay'),true);
 $('deckClear').onclick=()=>{ if($('deckClear').dataset.sure){ deck=[]; store.set('deck',deck); drawDeck(); delete $('deckClear').dataset.sure; $('deckClear').textContent='Clear my deck'; }
   else { $('deckClear').dataset.sure='1'; $('deckClear').textContent='Tap again to clear your deck'; setTimeout(()=>{ delete $('deckClear').dataset.sure; $('deckClear').textContent='Clear my deck'; },4000); } };
-function tab(which){ $('game').hidden=which!=='game'; $('deck').hidden=which!=='deck'; $('news').hidden=which!=='news'; $('tabGame').classList.toggle('on',which==='game'); $('tabDeck').classList.toggle('on',which==='deck'); $('newsBtn').classList.toggle('on',which==='news'); if(which==='news') drawNews(); }
-$('tabGame').onclick=()=>tab('game'); $('tabDeck').onclick=()=>tab('deck');
+function tab(which){ $('game').hidden=which!=='game'; $('deck').hidden=which!=='deck'; $('tour').hidden=which!=='tour'; $('tabTour').classList.toggle('on',which==='tour'); if(which==='tour') drawTour(); $('news').hidden=which!=='news'; $('tabGame').classList.toggle('on',which==='game'); $('tabDeck').classList.toggle('on',which==='deck'); $('newsBtn').classList.toggle('on',which==='news'); if(which==='news') drawNews(); }
+
+/* ---------- life counter ---------- */
+const LIFEOPTS=OPM?[3,4,5]:[20,30,40];
+function startLife(){ const v=store.get('lifeStart',null); if(LIFEOPTS.includes(v)) return v; return OPM?5:(game&&game.players.length>2?40:20); }
+let lifeSayT=0;
+function lifeWord(n){ return OPM?(n===1?'1 Life card':n+' Life cards'):(n===1?'1 life':n+' life'); }
+function sayLife(pi){ const pl=game.players[pi]; sayList([(pi===0?'You have ':pname(pi)+' has ')+lifeWord(pl.life)+'.']); }
+function changeLife(pi,d){ const pl=game.players[pi]; if(typeof pl.life!=='number') pl.life=startLife(); const was=pl.life; pl.life=Math.max(OPM?0:-99,Math.min(999,pl.life+d)); saveGame(); drawLife(); buzz(12);
+  if(was>0&&pl.life<=0) toast(OPM?(pi===0?'You have no Life cards left. The next hit wins it for them.':pname(pi)+' has no Life cards left. The next hit wins it.'):(pi===0?'You are at 0 life.':pname(pi)+' is at 0 life.'),true);
+  clearTimeout(lifeSayT); if($('announce').checked) lifeSayT=setTimeout(()=>sayLife(pi),1400); }
+function drawLife(){ const st=$('lifeStart'); st.textContent=''; const cur=startLife();
+  LIFEOPTS.forEach(v=>{ const b=document.createElement('button'); b.type='button'; b.textContent=v; b.className=v===cur?'on':''; b.setAttribute('aria-label','Start at '+lifeWord(v)); b.onclick=()=>{ store.set('lifeStart',v); game.players.forEach(p=>{ p.life=v; }); saveGame(); drawLife(); toast('Everyone starts at '+lifeWord(v)+'.'); }; st.append(b); });
+  const g=$('lifegrid'); g.textContent='';
+  game.players.forEach((pl,pi)=>{ if(typeof pl.life!=='number') pl.life=cur;
+    const t=document.createElement('div'); t.className='ltile'+(pi===game.turn?' turnnow':'')+(pl.life<=0?' out':'');
+    const nm=document.createElement('div'); nm.className='lname'; nm.textContent=pi===0?'You':pname(pi);
+    const num=document.createElement('button'); num.type='button'; num.className='lnum'; num.textContent=pl.life; num.setAttribute('aria-label',(pi===0?'Your':poss(pname(pi)))+' life: '+pl.life+'. Tap to hear it.'); num.onclick=()=>sayLife(pi);
+    const bs=document.createElement('div'); bs.className='lbtns'+(OPM?' two':'');
+    (OPM?[-1,1]:[-5,-1,1,5]).forEach(d=>{ const b=document.createElement('button'); b.type='button'; b.className=d<0?'minus':'plus'; b.textContent=(d>0?'+':'−')+Math.abs(d); b.setAttribute('aria-label',(d>0?'Add ':'Take away ')+Math.abs(d)+(pi===0?' for you':' for '+pname(pi))); b.onclick=()=>changeLife(pi,d); bs.append(b); });
+    t.append(nm,num,bs); g.append(t); }); }
+$('lifeReset').onclick=()=>{ const b=$('lifeReset'); if(b.dataset.sure){ const v=startLife(); game.players.forEach(p=>{ p.life=v; }); saveGame(); drawLife(); delete b.dataset.sure; b.textContent='Reset life'; toast('Life reset to '+lifeWord(v)+'.'); }
+  else { b.dataset.sure='1'; b.textContent='Tap again to reset'; setTimeout(()=>{ delete b.dataset.sure; b.textContent='Reset life'; },4000); } };
+
+/* ---------- tournament tracker ---------- */
+let tour=store.get('tour',{name:'',rounds:[]}), roundGames='';
+const GAMEOPTS=OPM?[]:['2-0','2-1','1-1','1-2','0-2'];
+function saveTour(){ store.set('tour',tour); }
+function tally(){ const r={W:0,L:0,D:0}; tour.rounds.forEach(x=>r[x.res]++); return r; }
+const plural=(n,w)=>n+' '+w+(n===1?'':(w==='loss'?'es':'s'));
+function drawTour(){ $('tourName').value=tour.name||''; const t=tally(); $('recW').textContent=t.W; $('recL').textContent=t.L; $('recD').textContent=t.D;
+  const pts=t.W*3+t.D; $('tourPts').textContent=pts+' match point'+(pts===1?'':'s');
+  $('roundTitle').textContent='Round '+(tour.rounds.length+1);
+  const gw=$('roundGames'); gw.textContent=''; gw.hidden=!GAMEOPTS.length;
+  if(GAMEOPTS.length){ const lb=document.createElement('span'); lb.textContent='Games (optional):'; gw.append(lb);
+    GAMEOPTS.forEach(o=>{ const b=document.createElement('button'); b.type='button'; b.textContent=o; b.className=o===roundGames?'on':''; b.onclick=()=>{ roundGames=roundGames===o?'':o; drawTour(); }; gw.append(b); }); }
+  const list=$('rounds'); list.textContent='';
+  if(!tour.rounds.length) list.append(quiet('Your rounds will show here. Pick Win, Loss or Draw after each match.'));
+  tour.rounds.slice().reverse().forEach((x,ri)=>{ const i=tour.rounds.length-1-ri; const row=document.createElement('div'); row.className='rrow';
+    const n=document.createElement('span'); n.className='rn'; n.textContent='R'+(i+1);
+    const o=document.createElement('span'); o.className='ro'; o.textContent=x.opp?'vs '+x.opp:'Opponent';
+    const r=document.createElement('span'); r.className='rr '+x.res; r.textContent=({W:'Win',L:'Loss',D:'Draw'})[x.res]+(x.games?' '+x.games:'');
+    const del=document.createElement('button'); del.type='button'; del.className='rx'; del.textContent='×'; del.setAttribute('aria-label','Remove round '+(i+1));
+    del.onclick=()=>{ if(del.dataset.sure){ tour.rounds.splice(i,1); saveTour(); drawTour(); toast('Round '+(i+1)+' removed.'); } else { del.dataset.sure='1'; del.textContent='Remove?'; del.style.fontSize='14px'; setTimeout(()=>{ if(del.isConnected){ delete del.dataset.sure; del.textContent='×'; del.style.fontSize=''; } },4000); } };
+    row.append(n,o,r,del); list.append(row); }); }
+document.querySelectorAll('.resbtns button').forEach(b=>b.onclick=()=>{ const res=b.dataset.r, opp=$('roundOpp').value.replace(/\s+/g,' ').trim();
+  tour.rounds.push({opp,res,games:roundGames}); saveTour(); roundGames=''; $('roundOpp').value=''; buzz(20); drawTour();
+  const t=tally(); toast('Round '+tour.rounds.length+' saved. You are '+t.W+'-'+t.L+'-'+t.D+'.'); });
+$('tourName').oninput=()=>{ tour.name=$('tourName').value; saveTour(); };
+$('tourSay').onclick=()=>{ const t=tally(), pts=t.W*3+t.D; sayList([(tour.name?tour.name+'. ':'')+'Your record is '+plural(t.W,'win')+', '+plural(t.L,'loss')+' and '+plural(t.D,'draw')+'. That is '+pts+' match point'+(pts===1?'':'s')+'.']); };
+$('tourNew').onclick=()=>{ const b=$('tourNew'); if(b.dataset.sure){ tour={name:'',rounds:[]}; saveTour(); roundGames=''; drawTour(); delete b.dataset.sure; b.textContent='Start a new event'; toast('New event started.'); }
+  else { b.dataset.sure='1'; b.textContent='Tap again to clear this event'; setTimeout(()=>{ delete b.dataset.sure; b.textContent='Start a new event'; },4000); } };
+
+$('tabGame').onclick=()=>tab('game'); $('tabDeck').onclick=()=>tab('deck'); $('tabTour').onclick=()=>tab('tour');
 drawGame(); drawDeck();
 
 /* ---------- your style, colors and picture ---------- */
@@ -1473,8 +1595,8 @@ $('diagBtn').onclick=async()=>{ const out=[], add=(k,v)=>out.push(k+': '+v), per
 
 /* ---------- event mode: card reading only ---------- */
 function applyEvent(){ const on=$('event').checked; document.body.classList.toggle('event',on);
-  $('eventNote').textContent=on?'On. Card reading only. Game tracking and strategy tools are switched off.':'Off. All tools are available.';
-  if(on){ stopSpeaking(); if(addRec&&addKey!=='deck'){ addLoop=false; try{ addRec.stop(); }catch(e){} } tab('deck'); } else tab('game'); }
+  $('eventNote').textContent=on?'On. Card reading, life totals and your match record only. Game tracking and strategy tools are switched off.':'Off. All tools are available.';
+  if(on){ stopSpeaking(); if(addRec&&addKey!=='deck'){ addLoop=false; try{ addRec.stop(); }catch(e){} } } tab('game'); }
 $('event').checked=!!store.get('event',false);
 $('event').onchange=()=>{ store.set('event',$('event').checked); applyEvent(); };
 applyEvent();
